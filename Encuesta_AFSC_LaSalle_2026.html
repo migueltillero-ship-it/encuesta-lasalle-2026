@@ -3,100 +3,740 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encuesta de Satisfacción - AFSC y La Salle 2026</title>
+    <title>Encuesta Integral de Satisfacción - Alliance Française &amp; Centro de Estudios La Salle 2026</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #E3000F; padding-bottom: 20px; }
-        h1 { color: #E3000F; font-size: 26px; margin: 0; letter-spacing: 1px;}
-        h2 { color: #002B5C; font-size: 16px; margin: 10px 0 0 0; font-weight: 600;}
-        .instruction { text-align: center; font-style: italic; color: #666; margin-bottom: 25px; font-size: 14px; }
-        .question-group { background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 20px; }
-        label.title { font-weight: bold; color: #002B5C; display: block; margin-bottom: 15px; font-size: 15px; }
-        .radio-scale { display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
-        .radio-scale div { display: flex; flex-direction: column; align-items: center; }
-        .radio-scale input { margin-top: 8px; transform: scale(1.2); }
-        .radio-scale span { font-size: 12px; color: #555; }
-        textarea { width: 100%; height: 80px; border-radius: 6px; border: 1px solid #ccc; padding: 10px; font-family: inherit; box-sizing: border-box; resize: vertical;}
-        button { background-color: #E3000F; color: white; border: none; padding: 16px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
-        button:hover { background-color: #b3000c; }
-        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #888; }
+        :root{
+            --rojo:#E3000F; --rojo-osc:#b3000c; --azul:#002B5C; --azul-claro:#1d4e89;
+            --gris:#f4f7f6; --gris-borde:#e2e6ea; --texto:#2c2c2c; --suave:#6b7280;
+            --ok:#10803a; --warn:#d97706;
+        }
+        *{box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#f4f7f6 0%,#e8eef5 100%);color:var(--texto);margin:0;padding:20px;min-height:100vh}
+        .container{max-width:860px;margin:0 auto;background:white;padding:0;border-radius:16px;box-shadow:0 10px 40px rgba(0,43,92,0.12);overflow:hidden}
+        .header{text-align:center;padding:35px 30px 25px;background:linear-gradient(180deg,#ffffff 0%,#fafbfc 100%);border-bottom:4px solid var(--rojo)}
+        h1{color:var(--rojo);font-size:30px;margin:0 0 6px;letter-spacing:1px;font-weight:700}
+        h2{color:var(--azul);font-size:17px;margin:0;font-weight:600}
+        .sub{color:var(--suave);font-size:13px;margin-top:10px}
+        .progress-wrap{position:sticky;top:0;background:white;padding:10px 30px;border-bottom:1px solid var(--gris-borde);z-index:10}
+        .progress-bar{height:8px;background:var(--gris-borde);border-radius:4px;overflow:hidden}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--rojo),var(--azul));width:0%;transition:width .4s ease;border-radius:4px}
+        .progress-label{font-size:12px;color:var(--suave);margin-top:6px;text-align:right;font-weight:600}
+        form{padding:25px 35px 35px}
+        .seccion{margin-bottom:35px;padding-top:15px;border-top:2px dashed var(--gris-borde)}
+        .seccion:first-of-type{border-top:none;padding-top:0}
+        .seccion h3{color:var(--azul);font-size:18px;margin:0 0 5px;display:flex;align-items:center;gap:10px}
+        .seccion h3::before{content:"";width:6px;height:22px;background:var(--rojo);border-radius:3px;display:inline-block}
+        .seccion .desc{color:var(--suave);font-size:13px;margin:0 0 18px;font-style:italic}
+        .instruction{text-align:center;font-style:italic;color:var(--suave);margin:0 0 25px;font-size:14px;padding:12px;background:#fff8e1;border-left:4px solid var(--warn);border-radius:6px}
+        .question-group{background:#fdfdfd;padding:16px 18px;border:1px solid var(--gris-borde);border-radius:10px;margin-bottom:14px;transition:border-color .2s,box-shadow .2s}
+        .question-group:focus-within{border-color:var(--azul-claro);box-shadow:0 0 0 3px rgba(29,78,137,0.1)}
+        label.title{font-weight:600;color:var(--azul);display:block;margin-bottom:12px;font-size:14.5px;line-height:1.45}
+        .req{color:var(--rojo);margin-left:3px}
+        .radio-scale{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 6px;gap:6px}
+        .radio-scale > div{display:flex;flex-direction:column-reverse;align-items:center;flex:1;padding:6px 0;border-radius:6px;cursor:pointer;transition:background .15s}
+        .radio-scale > div:hover{background:#f0f4f9}
+        .radio-scale input{margin-top:8px;transform:scale(1.25);accent-color:var(--rojo);cursor:pointer}
+        .radio-scale .num{font-size:13px;color:var(--azul);font-weight:700;margin-top:4px}
+        .scale-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--suave);margin-top:6px;padding:0 8px}
+        .opciones-vert label{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;margin:4px 0;border:1px solid var(--gris-borde);border-radius:6px;cursor:pointer;font-size:14px;transition:background .15s,border-color .15s}
+        .opciones-vert label:hover{background:#f6f9fc;border-color:var(--azul-claro)}
+        .opciones-vert input{margin-top:3px;accent-color:var(--rojo)}
+        .opciones-horiz{display:flex;flex-wrap:wrap;gap:10px}
+        .opciones-horiz label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--gris-borde);border-radius:20px;cursor:pointer;font-size:13.5px;background:#fff;transition:all .15s}
+        .opciones-horiz label:hover{background:var(--azul);color:white;border-color:var(--azul)}
+        textarea,input[type=text],input[type=email],input[type=number],select{width:100%;border-radius:8px;border:1px solid var(--gris-borde);padding:10px 12px;font-family:inherit;font-size:14px;box-sizing:border-box;transition:border .15s,box-shadow .15s;background:#fff}
+        textarea{height:90px;resize:vertical}
+        textarea:focus,input:focus,select:focus{outline:none;border-color:var(--azul-claro);box-shadow:0 0 0 3px rgba(29,78,137,0.12)}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+        @media (max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
+        .nps{display:flex;justify-content:space-between;gap:4px;flex-wrap:nowrap}
+        .nps > label{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--gris-borde);border-radius:6px;cursor:pointer;font-weight:700;font-size:13px;background:#fff;transition:all .15s;color:var(--azul);min-width:0}
+        .nps > label:hover{background:var(--azul);color:white}
+        .nps input{display:none}
+        .nps label.sel{background:var(--rojo);color:white;border-color:var(--rojo)}
+        .nps-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--suave);margin-top:6px}
+        .botones{display:flex;gap:10px;margin-top:25px;flex-wrap:wrap}
+        button,.btn{background:var(--rojo);color:white;border:none;padding:15px 20px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;transition:transform .1s,background .2s;flex:1;min-width:200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+        button:hover{background:var(--rojo-osc);transform:translateY(-1px)}
+        .btn-sec{background:var(--azul)}
+        .btn-sec:hover{background:#001a3d}
+        .btn-ghost{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+        .btn-ghost:hover{background:var(--azul);color:white}
+        .footer{text-align:center;padding:18px 30px 25px;font-size:12px;color:var(--suave);background:#fafbfc;border-top:1px solid var(--gris-borde);line-height:1.6}
+        .badge{display:inline-block;padding:3px 9px;background:var(--azul);color:white;border-radius:12px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+        .opt{color:var(--suave);font-weight:400;font-size:12px;font-style:italic;margin-left:6px}
+        .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        @media (max-width:640px){.check-grid{grid-template-columns:1fr}}
+        .check-grid label{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--gris-borde);border-radius:6px;cursor:pointer;font-size:13.5px;background:#fff}
+        .check-grid label:hover{background:#f6f9fc}
+        .info-box{background:#e8f4ff;border-left:4px solid var(--azul-claro);padding:10px 14px;border-radius:6px;font-size:13px;color:var(--azul);margin-bottom:18px}
+        @media print{
+            body{background:white;padding:0}
+            .progress-wrap,.botones{display:none}
+            .container{box-shadow:none}
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Alliance Française</h1>
-            <h2>Centro de Estudios La Salle - Ciclo 2026</h2>
-        </div>
-        
-        <p class="instruction">Evaluación integral de desempeño docente. Selecciona del 1 (Muy insatisfecho) al 5 (Muy satisfecho).</p>
-        
-        <form action="mailto:direccion@afchiapas.org?subject=Resultado%20Encuesta%20La%20Salle%202026" method="post" enctype="text/plain">
-            
+<div class="container">
+
+    <div class="header">
+        <h1>Alliance Française</h1>
+        <h2>Centro de Estudios La Salle &mdash; Ciclo 2026</h2>
+        <div class="sub"><span class="badge">Auditoría &amp; Calidad</span> Encuesta Integral de Satisfacción Académica</div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+        <div class="progress-label"><span id="pl">0%</span> completado</div>
+    </div>
+
+    <form id="encuesta" action="mailto:direccion@afchiapas.org?subject=Resultado%20Encuesta%20La%20Salle%202026" method="post" enctype="text/plain">
+
+        <p class="instruction">Esta evaluación es <strong>confidencial</strong> y forma parte del sistema de mejora continua. Tu retroalimentación honesta es fundamental. Escala general: <strong>1 = Muy insatisfecho/Totalmente en desacuerdo</strong>, <strong>5 = Muy satisfecho/Totalmente de acuerdo</strong>.</p>
+
+        <div class="seccion">
+            <h3>A. Datos generales del participante</h3>
+            <p class="desc">Información anonimizable utilizada únicamente con fines estadísticos.</p>
+
+            <div class="grid-2">
+                <div class="question-group">
+                    <label class="title">A1. Rol de quien responde<span class="req">*</span></label>
+                    <select name="Rol" required>
+                        <option value="">— Seleccionar —</option>
+                        <option>Estudiante</option>
+                        <option>Padre/Madre/Tutor</option>
+                        <option>Personal académico</option>
+                        <option>Personal administrativo</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label class="title">A2. Nivel/Grupo cursado<span class="req">*</span></label>
+                    <select name="Nivel" required>
+                        <option value="">— Seleccionar —</option>
+                        <option>A1.1</option><option>A1.2</option>
+                        <option>A2.1</option><option>A2.2</option>
+                        <option>B1.1</option><option>B1.2</option>
+                        <option>B2.1</option><option>B2.2</option>
+                        <option>C1</option><option>Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="question-group">
+                    <label class="title">A3. Edad <span class="opt">(opcional)</span></label>
+                    <select name="Edad">
+                        <option value="">—</option>
+                        <option>Menos de 12</option><option>12-15</option><option>16-18</option>
+                        <option>19-25</option><option>26-40</option><option>41-60</option><option>Más de 60</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label class="title">A4. Género <span class="opt">(opcional)</span></label>
+                    <select name="Genero">
+                        <option value="">—</option>
+                        <option>Femenino</option><option>Masculino</option>
+                        <option>No binario</option><option>Prefiero no decir</option>
+                    </select>
+                </div>
+                <div class="question-group">
+                    <label class="title">A5. Tiempo en la institución</label>
+                    <select name="Antiguedad">
+                        <option value="">—</option>
+                        <option>Primer ciclo</option><option>2-3 ciclos</option>
+                        <option>4-6 ciclos</option><option>Más de 6 ciclos</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="question-group">
-                <label class="title">1. ¿A qué docente evalúas en este formulario?</label>
-                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                <label class="title">A6. ¿A qué docente evalúas principalmente en este formulario?<span class="req">*</span></label>
+                <div class="opciones-horiz">
                     <label><input type="radio" name="Docente" value="Miguel Tillero" required> Mtro. Miguel Tillero</label>
                     <label><input type="radio" name="Docente" value="Antonio Miranda"> Mtro. Antonio Miranda</label>
+                    <label><input type="radio" name="Docente" value="Ambos"> Ambos por igual</label>
+                    <label><input type="radio" name="Docente" value="Otro"> Otro</label>
                 </div>
             </div>
 
             <div class="question-group">
-                <label class="title">2. Aspecto Pedagógico (Claridad, dominio del francés y actividades)</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Pedagogico" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Pedagogico" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Pedagogico" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Pedagogico" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Pedagogico" value="5"></div>
+                <label class="title">A7. Modalidad principal de tus clases<span class="req">*</span></label>
+                <div class="opciones-horiz">
+                    <label><input type="radio" name="Modalidad" value="Presencial" required> Presencial</label>
+                    <label><input type="radio" name="Modalidad" value="Hibrida"> Híbrida</label>
+                    <label><input type="radio" name="Modalidad" value="Virtual"> Virtual</label>
                 </div>
             </div>
-
-            <div class="question-group">
-                <label class="title">3. Aspecto Emocional (Trato, empatía y ambiente de confianza)</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Emocional" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Emocional" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Emocional" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Emocional" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Emocional" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">4. Indumentaria y Presentación Profesional</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Indumentaria" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Indumentaria" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Indumentaria" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Indumentaria" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Indumentaria" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">5. Instalaciones (La Salle) y Calidad del Material</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Instalaciones" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Instalaciones" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Instalaciones" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Instalaciones" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Instalaciones" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">6. Comentarios y sugerencias (Opcional):</label>
-                <textarea name="Comentarios" placeholder="Escribe aquí tu opinión..."></textarea>
-            </div>
-
-            <button type="submit">Enviar Evaluación Institucional</button>
-        </form>
-        <div class="footer">
-            © 2026 Alliance Française de San Cristóbal de Las Casas<br>
-            Documento de Auditoría y Calidad
         </div>
+
+        <div class="seccion">
+            <h3>B. Desempeño pedagógico y didáctico</h3>
+            <p class="desc">Calidad de la enseñanza, dominio disciplinar y estrategias didácticas.</p>
+            <div class="info-box">Escala: 1 = Totalmente en desacuerdo &middot; 5 = Totalmente de acuerdo</div>
+
+            <div class="question-group">
+                <label class="title">B1. El/la docente demuestra dominio sólido del idioma francés (gramática, fonética, cultura).<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B1_Dominio" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B1_Dominio" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B1_Dominio" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B1_Dominio" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B1_Dominio" value="5"></div>
+                </div>
+                <div class="scale-legend"><span>Muy en desacuerdo</span><span>Muy de acuerdo</span></div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">B2. Las explicaciones son claras, organizadas y se adaptan al nivel del grupo.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B2_Claridad" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B2_Claridad" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B2_Claridad" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B2_Claridad" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B2_Claridad" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">B3. Utiliza variedad de actividades (oral, escrita, audio, video, juegos, proyectos).<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B3_Variedad" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B3_Variedad" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B3_Variedad" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B3_Variedad" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B3_Variedad" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">B4. Fomenta las cuatro competencias del MCER: comprensión oral, comprensión escrita, expresión oral y expresión escrita.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B4_MCER" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B4_MCER" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B4_MCER" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B4_MCER" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B4_MCER" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">B5. Integra cultura francófona (gastronomía, cine, música, historia) en la clase.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B5_Cultura" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B5_Cultura" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B5_Cultura" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B5_Cultura" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B5_Cultura" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">B6. Cumple puntualmente con el programa y el cronograma anunciado.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B6_Programa" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B6_Programa" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B6_Programa" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B6_Programa" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B6_Programa" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">B7. Aprovecha el tiempo de clase de manera eficiente.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="B7_Tiempo" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="B7_Tiempo" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="B7_Tiempo" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="B7_Tiempo" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="B7_Tiempo" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>C. Aspecto socio-afectivo y trato humano</h3>
+            <p class="desc">Empatía, respeto y ambiente de aprendizaje.</p>
+
+            <div class="question-group">
+                <label class="title">C1. Mantiene un trato respetuoso, cordial e inclusivo con todos los estudiantes.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="C1_Respeto" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="C1_Respeto" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="C1_Respeto" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="C1_Respeto" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="C1_Respeto" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">C2. Genera un ambiente de confianza donde es seguro equivocarse y preguntar.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="C2_Confianza" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="C2_Confianza" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="C2_Confianza" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="C2_Confianza" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="C2_Confianza" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">C3. Muestra empatía ante dificultades personales o académicas.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="C3_Empatia" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="C3_Empatia" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="C3_Empatia" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="C3_Empatia" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="C3_Empatia" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">C4. Motiva e inspira interés genuino por el idioma francés.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="C4_Motivacion" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="C4_Motivacion" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="C4_Motivacion" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="C4_Motivacion" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="C4_Motivacion" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">C5. Maneja con asertividad los conflictos o tensiones que puedan surgir en clase.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="C5_Conflictos" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="C5_Conflictos" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="C5_Conflictos" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="C5_Conflictos" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="C5_Conflictos" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>D. Evaluación y retroalimentación</h3>
+            <p class="desc">Procesos de medición del aprendizaje y devolución oportuna.</p>
+
+            <div class="question-group">
+                <label class="title">D1. Los criterios de evaluación son claros y se comunican con anticipación.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="D1_Criterios" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="D1_Criterios" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="D1_Criterios" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="D1_Criterios" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="D1_Criterios" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">D2. Las evaluaciones reflejan lo que se trabaja efectivamente en clase.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="D2_Coherencia" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="D2_Coherencia" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="D2_Coherencia" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="D2_Coherencia" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="D2_Coherencia" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">D3. Entrega calificaciones y retroalimentación en tiempo razonable.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="D3_Tiempos" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="D3_Tiempos" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="D3_Tiempos" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="D3_Tiempos" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="D3_Tiempos" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">D4. La retroalimentación recibida es útil y orientada a la mejora.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="D4_Utilidad" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="D4_Utilidad" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="D4_Utilidad" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="D4_Utilidad" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="D4_Utilidad" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">D5. Existe oportunidad de aclarar dudas o revisar evaluaciones.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="D5_Revision" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="D5_Revision" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="D5_Revision" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="D5_Revision" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="D5_Revision" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>E. Materiales, contenidos y recursos didácticos</h3>
+            <p class="desc">Pertinencia, calidad y suficiencia de los recursos de aprendizaje.</p>
+
+            <div class="question-group">
+                <label class="title">E1. El libro de texto y material oficial es adecuado al nivel.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="E1_Libro" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="E1_Libro" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="E1_Libro" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="E1_Libro" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="E1_Libro" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">E2. Los materiales complementarios (audios, videos, fichas) son de calidad.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="E2_Complementarios" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="E2_Complementarios" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="E2_Complementarios" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="E2_Complementarios" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="E2_Complementarios" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">E3. La carga de tareas y trabajos es razonable para el nivel.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="E3_Carga" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="E3_Carga" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="E3_Carga" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="E3_Carga" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="E3_Carga" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>F. Tecnología y plataformas digitales</h3>
+            <p class="desc">Uso de herramientas digitales, redes sociales académicas y plataformas en línea.</p>
+
+            <div class="question-group">
+                <label class="title">F1. La plataforma digital (WhatsApp, Classroom, Apolearn, etc.) funciona adecuadamente.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="F1_Plataforma" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="F1_Plataforma" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="F1_Plataforma" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="F1_Plataforma" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="F1_Plataforma" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">F2. El docente integra recursos digitales (Kahoot, Quizlet, videos, podcasts) de forma útil.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="F2_Digitales" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="F2_Digitales" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="F2_Digitales" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="F2_Digitales" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="F2_Digitales" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>G. Instalaciones y entorno físico (La Salle)</h3>
+            <p class="desc">Condiciones del espacio donde se imparten las clases.</p>
+
+            <div class="question-group">
+                <label class="title">G1. El aula es cómoda, limpia y bien iluminada.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="G1_Aula" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="G1_Aula" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="G1_Aula" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="G1_Aula" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="G1_Aula" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">G2. El equipo audiovisual (proyector, audio, conexión a internet) funciona correctamente.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="G2_AV" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="G2_AV" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="G2_AV" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="G2_AV" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="G2_AV" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">G3. Las áreas comunes (sanitarios, accesos, seguridad) son adecuadas.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="G3_Comunes" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="G3_Comunes" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="G3_Comunes" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="G3_Comunes" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="G3_Comunes" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>H. Imagen y presentación profesional</h3>
+            <p class="desc">Indumentaria, puntualidad y profesionalismo general.</p>
+
+            <div class="question-group">
+                <label class="title">H1. La indumentaria del docente es apropiada y profesional.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="H1_Indumentaria" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="H1_Indumentaria" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="H1_Indumentaria" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="H1_Indumentaria" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="H1_Indumentaria" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">H2. Es puntual al iniciar y terminar las sesiones.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="H2_Puntualidad" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="H2_Puntualidad" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="H2_Puntualidad" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="H2_Puntualidad" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="H2_Puntualidad" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">H3. La asistencia del docente al curso ha sido constante.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="H3_Asistencia" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="H3_Asistencia" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="H3_Asistencia" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="H3_Asistencia" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="H3_Asistencia" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>I. Comunicación institucional y administración</h3>
+            <p class="desc">Atención de la coordinación, claridad de la información y servicios administrativos.</p>
+
+            <div class="question-group">
+                <label class="title">I1. La información sobre horarios, pagos y eventos llega oportunamente.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="I1_Info" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="I1_Info" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="I1_Info" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="I1_Info" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="I1_Info" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">I2. La atención del personal administrativo es amable y eficiente.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="I2_Atencion" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="I2_Atencion" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="I2_Atencion" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="I2_Atencion" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="I2_Atencion" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">I3. La relación costo/beneficio del curso es favorable.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="I3_CostoBeneficio" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="I3_CostoBeneficio" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="I3_CostoBeneficio" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="I3_CostoBeneficio" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="I3_CostoBeneficio" value="5"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>J. Autopercepción del aprendizaje</h3>
+            <p class="desc">Tu valoración personal sobre el progreso obtenido.</p>
+
+            <div class="question-group">
+                <label class="title">J1. Considero que mi nivel de francés ha mejorado significativamente este ciclo.<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="J1_Progreso" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="J1_Progreso" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="J1_Progreso" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="J1_Progreso" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="J1_Progreso" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">J2. ¿En qué habilidad sientes mayor progreso?<span class="req">*</span></label>
+                <div class="opciones-vert">
+                    <label><input type="radio" name="J2_Habilidad" value="Comprension oral" required> Comprensión oral (escuchar)</label>
+                    <label><input type="radio" name="J2_Habilidad" value="Comprension escrita"> Comprensión escrita (leer)</label>
+                    <label><input type="radio" name="J2_Habilidad" value="Expresion oral"> Expresión oral (hablar)</label>
+                    <label><input type="radio" name="J2_Habilidad" value="Expresion escrita"> Expresión escrita (escribir)</label>
+                    <label><input type="radio" name="J2_Habilidad" value="Gramatica"> Gramática y estructura</label>
+                    <label><input type="radio" name="J2_Habilidad" value="Vocabulario"> Vocabulario</label>
+                    <label><input type="radio" name="J2_Habilidad" value="Cultura"> Cultura francófona</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">J3. ¿En qué habilidad necesitas más apoyo? <span class="opt">(puedes elegir varias)</span></label>
+                <div class="check-grid">
+                    <label><input type="checkbox" name="J3_Apoyo_Oral"> Comprensión oral</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Lectura"> Comprensión escrita</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Habla"> Expresión oral</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Escrita"> Expresión escrita</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Gramatica"> Gramática</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Vocabulario"> Vocabulario</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Pronunciacion"> Pronunciación</label>
+                    <label><input type="checkbox" name="J3_Apoyo_Cultura"> Conocimiento cultural</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>K. Recomendación y satisfacción global</h3>
+            <p class="desc">Indicador de lealtad y satisfacción general.</p>
+
+            <div class="question-group">
+                <label class="title">K1. En una escala de 0 a 10, ¿qué tan probable es que recomiendes la Alliance Française &amp; La Salle a un familiar o amigo?<span class="req">*</span></label>
+                <div class="nps" id="npsbox">
+                    <label><input type="radio" name="K1_NPS" value="0" required><span>0</span></label>
+                    <label><input type="radio" name="K1_NPS" value="1"><span>1</span></label>
+                    <label><input type="radio" name="K1_NPS" value="2"><span>2</span></label>
+                    <label><input type="radio" name="K1_NPS" value="3"><span>3</span></label>
+                    <label><input type="radio" name="K1_NPS" value="4"><span>4</span></label>
+                    <label><input type="radio" name="K1_NPS" value="5"><span>5</span></label>
+                    <label><input type="radio" name="K1_NPS" value="6"><span>6</span></label>
+                    <label><input type="radio" name="K1_NPS" value="7"><span>7</span></label>
+                    <label><input type="radio" name="K1_NPS" value="8"><span>8</span></label>
+                    <label><input type="radio" name="K1_NPS" value="9"><span>9</span></label>
+                    <label><input type="radio" name="K1_NPS" value="10"><span>10</span></label>
+                </div>
+                <div class="nps-legend"><span>Nada probable</span><span>Extremadamente probable</span></div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">K2. Satisfacción global con el curso (1 = muy insatisfecho · 5 = muy satisfecho)<span class="req">*</span></label>
+                <div class="radio-scale">
+                    <div><span class="num">1</span><input type="radio" name="K2_Global" value="1" required></div>
+                    <div><span class="num">2</span><input type="radio" name="K2_Global" value="2"></div>
+                    <div><span class="num">3</span><input type="radio" name="K2_Global" value="3"></div>
+                    <div><span class="num">4</span><input type="radio" name="K2_Global" value="4"></div>
+                    <div><span class="num">5</span><input type="radio" name="K2_Global" value="5"></div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <label class="title">K3. ¿Continuarás en el próximo ciclo?<span class="req">*</span></label>
+                <div class="opciones-horiz">
+                    <label><input type="radio" name="K3_Continuidad" value="Si" required> Sí, definitivamente</label>
+                    <label><input type="radio" name="K3_Continuidad" value="Probablemente"> Probablemente sí</label>
+                    <label><input type="radio" name="K3_Continuidad" value="No se"> Aún no decido</label>
+                    <label><input type="radio" name="K3_Continuidad" value="Probablemente no"> Probablemente no</label>
+                    <label><input type="radio" name="K3_Continuidad" value="No"> No</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion">
+            <h3>L. Comentarios cualitativos</h3>
+            <p class="desc">Tu voz importa: respuestas breves y honestas son más útiles que respuestas largas.</p>
+
+            <div class="question-group">
+                <label class="title">L1. Lo que MÁS VALORO del curso y/o del docente:</label>
+                <textarea name="L1_Fortalezas" placeholder="Ej.: las dinámicas de juegos en clase, la paciencia del profesor, el material cultural..."></textarea>
+            </div>
+
+            <div class="question-group">
+                <label class="title">L2. Aspectos que SE PUEDEN MEJORAR:</label>
+                <textarea name="L2_Mejoras" placeholder="Ej.: más práctica oral, mejor acústica del aula, devolución más rápida de tareas..."></textarea>
+            </div>
+
+            <div class="question-group">
+                <label class="title">L3. Una SUGERENCIA CONCRETA para el siguiente ciclo:</label>
+                <textarea name="L3_Sugerencia" placeholder="Ej.: organizar un café-francófono mensual, incluir cortometrajes, etc."></textarea>
+            </div>
+
+            <div class="question-group">
+                <label class="title">L4. ¿Algún incidente o situación que la dirección deba conocer? <span class="opt">(confidencial)</span></label>
+                <textarea name="L4_Incidente" placeholder="Reportes confidenciales. Puede dejarse en blanco."></textarea>
+            </div>
+
+            <div class="question-group">
+                <label class="title">L5. Correo de contacto <span class="opt">(opcional, solo si deseas seguimiento personal)</span></label>
+                <input type="email" name="L5_Contacto" placeholder="tu-correo@ejemplo.com">
+            </div>
+        </div>
+
+        <div class="botones">
+            <button type="submit">Enviar evaluación institucional</button>
+            <button type="button" class="btn-sec" id="btnDescargar">Descargar respuestas (JSON)</button>
+            <button type="button" class="btn-ghost" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+    </form>
+
+    <div class="footer">
+        © 2026 <strong>Alliance Française de San Cristóbal de Las Casas</strong> &middot; Centro de Estudios La Salle<br>
+        Documento de Auditoría y Calidad &middot; Versión 2.0 &middot; Tratamiento confidencial conforme a la LFPDPPP
     </div>
+</div>
+
+<script>
+(function(){
+    const form = document.getElementById('encuesta');
+    const pf = document.getElementById('pf');
+    const pl = document.getElementById('pl');
+
+    function actualizarProgreso(){
+        const requeridos = form.querySelectorAll('[required]');
+        const grupos = new Set();
+        const completos = new Set();
+        requeridos.forEach(r => {
+            grupos.add(r.name);
+            if(r.type === 'radio'){
+                if(form.querySelector('[name="'+r.name+'"]:checked')) completos.add(r.name);
+            } else if(r.value && r.value.trim()){
+                completos.add(r.name);
+            }
+        });
+        const pct = grupos.size ? Math.round((completos.size/grupos.size)*100) : 0;
+        pf.style.width = pct + '%';
+        pl.textContent = pct + '%';
+    }
+
+    form.addEventListener('change', actualizarProgreso);
+    form.addEventListener('input', actualizarProgreso);
+    actualizarProgreso();
+
+    const npsbox = document.getElementById('npsbox');
+    if(npsbox){
+        npsbox.addEventListener('change', () => {
+            npsbox.querySelectorAll('label').forEach(l => l.classList.remove('sel'));
+            const ck = npsbox.querySelector('input:checked');
+            if(ck) ck.parentElement.classList.add('sel');
+        });
+    }
+
+    document.getElementById('btnDescargar').addEventListener('click', () => {
+        const data = {};
+        new FormData(form).forEach((v,k) => {
+            if(data[k] !== undefined){
+                if(!Array.isArray(data[k])) data[k] = [data[k]];
+                data[k].push(v);
+            } else data[k] = v;
+        });
+        data._meta = {fecha: new Date().toISOString(), version:'2.0'};
+        const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'encuesta_lasalle_2026_'+new Date().toISOString().slice(0,10)+'.json';
+        a.click();
+    });
+})();
+</script>
 </body>
 </html>
