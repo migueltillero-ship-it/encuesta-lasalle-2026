@@ -3,100 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encuesta de Satisfacción - AFSC y La Salle 2026</title>
+    <title>Auditoría Académica 2026 | AFSC - La Salle</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #E3000F; padding-bottom: 20px; }
-        h1 { color: #E3000F; font-size: 26px; margin: 0; letter-spacing: 1px;}
-        h2 { color: #002B5C; font-size: 16px; margin: 10px 0 0 0; font-weight: 600;}
-        .instruction { text-align: center; font-style: italic; color: #666; margin-bottom: 25px; font-size: 14px; }
-        .question-group { background: #fdfdfd; padding: 15px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 20px; }
-        label.title { font-weight: bold; color: #002B5C; display: block; margin-bottom: 15px; font-size: 15px; }
-        .radio-scale { display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
-        .radio-scale div { display: flex; flex-direction: column; align-items: center; }
-        .radio-scale input { margin-top: 8px; transform: scale(1.2); }
-        .radio-scale span { font-size: 12px; color: #555; }
-        textarea { width: 100%; height: 80px; border-radius: 6px; border: 1px solid #ccc; padding: 10px; font-family: inherit; box-sizing: border-box; resize: vertical;}
-        button { background-color: #E3000F; color: white; border: none; padding: 16px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
-        button:hover { background-color: #b3000c; }
-        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #888; }
+        :root {
+            --primary-red: #E3000F;
+            --dark-blue: #002B5C;
+            --light-gray: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-main: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 10px;
+        }
+
+        .survey-card {
+            max-width: 700px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-red);
+        }
+
+        .header-banner h1 {
+            color: var(--primary-red);
+            margin: 10px 0 5px 0;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-banner h2 {
+            color: var(--dark-blue);
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .section-header {
+            background: var(--dark-blue);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin: 35px 0 20px 0;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .question-wrapper {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            display: block;
+            font-size: 15px;
+        }
+
+        /* Tipos de Respuesta */
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        select:focus { border-color: var(--primary-red); outline: none; }
+
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            background: var(--light-gray);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .likert-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 18%;
+        }
+
+        .likert-option input { margin-bottom: 8px; transform: scale(1.4); cursor: pointer; }
+        .likert-option span { font-size: 11px; text-align: center; color: #636e72; }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            background: #fff;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .check-item input { margin-right: 10px; transform: scale(1.2); }
+
+        .range-slider-container {
+            padding: 10px 0;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary-red);
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary-red);
+        }
+
+        .submit-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 20px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.2s, background 0.3s;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover { background: #b3000c; transform: translateY(-2px); }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 12px;
+            color: #95a5a6;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 480px) {
+            .checkbox-grid { grid-template-columns: 1fr; }
+            .container { padding: 15px; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Alliance Française</h1>
-            <h2>Centro de Estudios La Salle - Ciclo 2026</h2>
-        </div>
-        
-        <p class="instruction">Evaluación integral de desempeño docente. Selecciona del 1 (Muy insatisfecho) al 5 (Muy satisfecho).</p>
-        
-        <form action="mailto:direccion@afchiapas.org?subject=Resultado%20Encuesta%20La%20Salle%202026" method="post" enctype="text/plain">
-            
-            <div class="question-group">
-                <label class="title">1. ¿A qué docente evalúas en este formulario?</label>
-                <div style="display: flex; gap: 20px; margin-top: 10px;">
-                    <label><input type="radio" name="Docente" value="Miguel Tillero" required> Mtro. Miguel Tillero</label>
-                    <label><input type="radio" name="Docente" value="Antonio Miranda"> Mtro. Antonio Miranda</label>
-                </div>
-            </div>
 
-            <div class="question-group">
-                <label class="title">2. Aspecto Pedagógico (Claridad, dominio del francés y actividades)</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Pedagogico" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Pedagogico" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Pedagogico" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Pedagogico" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Pedagogico" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">3. Aspecto Emocional (Trato, empatía y ambiente de confianza)</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Emocional" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Emocional" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Emocional" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Emocional" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Emocional" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">4. Indumentaria y Presentación Profesional</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Indumentaria" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Indumentaria" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Indumentaria" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Indumentaria" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Indumentaria" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">5. Instalaciones (La Salle) y Calidad del Material</label>
-                <div class="radio-scale">
-                    <div><span>1</span><input type="radio" name="Instalaciones" value="1" required></div>
-                    <div><span>2</span><input type="radio" name="Instalaciones" value="2"></div>
-                    <div><span>3</span><input type="radio" name="Instalaciones" value="3"></div>
-                    <div><span>4</span><input type="radio" name="Instalaciones" value="4"></div>
-                    <div><span>5</span><input type="radio" name="Instalaciones" value="5"></div>
-                </div>
-            </div>
-
-            <div class="question-group">
-                <label class="title">6. Comentarios y sugerencias (Opcional):</label>
-                <textarea name="Comentarios" placeholder="Escribe aquí tu opinión..."></textarea>
-            </div>
-
-            <button type="submit">Enviar Evaluación Institucional</button>
-        </form>
-        <div class="footer">
-            © 2026 Alliance Française de San Cristóbal de Las Casas<br>
-            Documento de Auditoría y Calidad
-        </div>
+<div class="survey-card">
+    <div class="header-banner">
+        <h1>Alliance Française</h1>
+        <h2>Auditoría de Satisfacción La Salle - Ciclo 2026</h2>
     </div>
+
+    <div class="container">
+        <form action="mailto:direccion@afchiapas.org?subject=Auditoria%20Docente%202026" method="post" enctype="text/plain">
+            
+            <div class="section-header">1. Identificación del Proceso</div>
+            
+            <div class="question-wrapper">
+                <label class="question-text">¿Qué docente evalúas el día de hoy?</label>
+                <select name="Docente" required>
+                    <option value="" disabled selected>Selecciona al maestro...</option>
+                    <option value="Miguel Tillero">Mtro. Miguel David Tillero Álvarez</option>
+                    <option value="Antonio Miranda">Mtro. José Antonio Miranda</option>
+                </select>
+            </div>
+
+            <div class="question-wrapper">
+                <label class="question-text">Grado académico de bachillerato:</label>
+                <div class="checkbox-grid">
+                    <label class="check-item"><input type="radio" name="Grado" value="2do" required> Segundo Semestre</label>
+                    <label class="check-item"><input type="radio" name="Grado" value="4to"> Cuarto Semestre</label>
+                    <label class="check-item"><input type="radio" name="Grado" value="6to"> Sexto Semestre</label>
+                </div>
+            </div>
+
+            <div class="section-header">2. Desempeño Pedagógico y DELF</div>
+
+            <div class="question-wrapper">
+                <label class="question-text">¿En qué porcentaje el docente habla francés durante la clase?</label>
+                <div class="range-slider-container">
+                    <input type="range" name="Uso_Frances" min="0" max="100" value="80" oninput="this.nextElementSibling.innerText = this.value + '%'">
+                    <div class="range-labels"><span>0%</span><span>80%</span><span>100%</span></div>
+                </div>
+            </div>
+
+            <div class="question-wrapper">
+                <label class="question-text">Claridad en la enseñanza de gramática y vocabulario:</label>
+                <div class="likert-scale">
+                    <label class="likert-option"><input type="radio" name="Claridad" value="1" required><span>Deficiente</span></label>
+                    <label class="likert-option"><input type="radio" name="Claridad" value="2"><span>Regular</span></label>
+                    <label class="likert-option"><input type="radio" name="Claridad" value="3"><span>Bueno</span></label>
+                    <label class="likert-option"><input type="radio" name="Claridad" value="4"><span>Muy Bueno</span></label>
+                    <label class="likert-option"><input type="radio" name="Claridad" value="5"><span>Excelente</span></label>
+                </div>
+            </div>
+
+            <div class="question-wrapper">
+                <label class="question-text">¿Consideras que el docente te prepara para el examen oficial DELF?</label>
+                <select name="Preparacion_DELF">
+                    <option value="Si">Sí, las actividades están enfocadas al examen</option>
+                    <option value="Parcial">Solo algunas veces</option>
+                    <option value="No">No se menciona el examen en clase</option>
+                </select>
+            </div>
+
+            <div class="section-header">3. Dimensión Emocional y Trato</div>
+
+            <div class="question-wrapper">
+                <label class="question-text">Nivel de paciencia y resolución de dudas en el aula:</label>
+                <div class="likert-scale">
+                    <label class="likert-option"><input type="radio" name="Paciencia" value="1" required><span>1</span></label>
+                    <label class="likert-option"><input type="radio" name="Paciencia" value="2"><span>2</span></label>
+                    <label class="likert-option"><input type="radio" name="Paciencia" value="3"><span>3</span></label>
+                    <label class="likert-option"><input type="radio" name="Paciencia" value="4"><span>4</span></label>
+                    <label class="likert-option"><input type="radio" name="Paciencia" value="5"><span>5</span></label>
+                </div>
+            </div>
+
+            <div class="question-wrapper">
+                <label class="question-text">¿El docente fomenta un ambiente de confianza y participación?</label>
+                <div class="checkbox-grid">
+                    <label class="check-item"><input type="radio" name="Ambiente" value="Siempre" required> Siempre</label>
+                    <label class="check-item"><input type="radio" name="Ambiente" value="A veces"> A veces</label>
+                    <label class="check-item"><input type="radio" name="Ambiente" value="Nunca"> Nunca</label>
+                </div>
+            </div>
+
+            <div class="section-header">4. Imagen Profesional (Indumentaria)</div>
+
+            <div class="question-wrapper">
+                <label class="question-text">La indumentaria y vestuario profesional del docente es:</label>
+                <div class="likert-scale">
+                    <label class="likert-option"><input type="radio" name="Imagen" value="Inadecuada" required><span>Inadecuada</span></label>
+                    <label class="likert-option"><input type="radio" name="Imagen" value="Regular"><span>Regular</span></label>
+                    <label class="likert-option"><input type="radio" name="Imagen" value="Adecuada"><span>Adecuada</span></label>
+                    <label class="likert-option"><input type="radio" name="Imagen" value="Muy Profesional"><span>Muy Profesional</span></label>
+                    <label class="likert-option"><input type="radio" name="Imagen" value="Impecable"><span>Impecable</span></label>
+                </div>
+            </div>
+
+            <div class="section-header">5. Infraestructura y Materiales</div>
+
+            <div class="question-wrapper">
+                <label class="question-text">¿Qué materiales se usan más en clase? (Selección múltiple)</label>
+                <div class="checkbox-grid">
+                    <label class="check-item"><input type="checkbox" name="Mat" value="Libro"> Libro de texto</label>
+                    <label class="check-item"><input type="checkbox" name="Mat" value="Audio"> Audios nativos</label>
+                    <label class="check-item"><input type="checkbox" name="Mat" value="Video"> Proyecciones/Videos</label>
+                    <label class="check-item"><input type="checkbox" name="Mat" value="App"> Plataformas/Apps</label>
+                </div>
+            </div>
+
+            <div class="question-wrapper">
+                <label class="question-text">Evaluación de las instalaciones (Aulas en La Salle):</label>
+                <div class="likert-scale">
+                    <label class="likert-option"><input type="radio" name="Instalaciones" value="1" required><span>Malas</span></label>
+                    <label class="likert-option"><input type="radio" name="Instalaciones" value="2"><span>Regulares</span></label>
+                    <label class="likert-option"><input type="radio" name="Instalaciones" value="3"><span>Buenas</span></label>
+                    <label class="likert-option"><input type="radio" name="Instalaciones" value="4"><span>Muy Buenas</span></label>
+                    <label class="likert-option"><input type="radio" name="Instalaciones" value="5"><span>Excelentes</span></label>
+                </div>
+            </div>
+
+            <div class="section-header">6. Conclusión y Sugerencias</div>
+
+            <div class="question-wrapper">
+                <label class="question-text">¿Qué es lo que más te gusta de tus clases de francés?</label>
+                <textarea name="Fortaleza" placeholder="Escribe aquí..."></textarea>
+            </div>
+
+            <div class="question-wrapper">
+                <label class="question-text">¿Qué sugerencia harías para mejorar el servicio?</label>
+                <textarea name="Sugerencia" placeholder="Danos tu opinión constructiva..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Finalizar Auditoría 2026</button>
+
+        </form>
+    </div>
+
+    <div class="footer-info">
+        © 2026 Alliance Française de San Cristóbal de Las Casas<br>
+        Dirección de Calidad y Convenios Institucionales.
+    </div>
+</div>
+
 </body>
 </html>
